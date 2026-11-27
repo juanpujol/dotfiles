@@ -1,0 +1,19 @@
+{
+  "name": "bb-plugin-hide-credits",
+  "version": "0.1.0",
+  "type": "module",
+  "private": true,
+  "engines": {
+    "bb": ">=166.0",
+    "bbPluginSdk": ">=0.6.53"
+  },
+  "bb": {
+    "name": "Hide Credits",
+    "description": "Hides the \"You're out of Cloud Credits\" banner in threads.",
+    "branding": {
+      "icon": "Cloud"
+    },
+    "server": "./server.ts",
+    "app": "./app.tsx"
+  }
+}
