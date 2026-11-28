@@ -1,0 +1,19 @@
+{
+  "name": "bb-plugin-steady-context",
+  "version": "0.1.0",
+  "type": "module",
+  "private": true,
+  "engines": {
+    "bb": ">=174.0",
+    "bbPluginSdk": ">=0.6.53"
+  },
+  "bb": {
+    "name": "Steady Context",
+    "description": "Keeps the context-window ring visible while a new turn starts, instead of letting it blink out.",
+    "branding": {
+      "icon": "Circle"
+    },
+    "server": "./server.ts",
+    "app": "./app.tsx"
+  }
+}
