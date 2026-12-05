@@ -37,3 +37,6 @@ o.bind_hold("SUPER + Super_R", "Start Hex dictation (hold)", "hex dictation star
 -- Hex's own shortcuts are desktop-assigned (global shortcuts portal): give them their keys.
 o.bind("ALT + SPACE", "Hex dictation (hold)", hl.dsp.global("anomaly.hex:dictation"))
 o.bind("CTRL + ALT + V", "Hex paste last dictation", hl.dsp.global("anomaly.hex:paste-last"))
+
+-- Scrolling layout: make the focused column exactly half the screen wide.
+o.bind("SUPER + ALT + H", "Half-width window", hl.dsp.layout("colresize 0.5"))
