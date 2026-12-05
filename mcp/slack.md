@@ -29,7 +29,7 @@ one app per person (`apps/<company>/slack-<user>/`); every write asks for approv
    needed.
 5. **Connection**: add the app to `<company>-comms`.
 
-Manifest used for LAB1095 (redirect URI: add the mini PC one later):
+Manifest used for LAB1095 (`executor.sh` is Executor Cloud, added 2026-11-18; Slack's editor only kept it after a real mouse click on Add, then Save URLs):
 
 ```json
 {
@@ -38,7 +38,7 @@ Manifest used for LAB1095 (redirect URI: add the mini PC one later):
     "description": "Lab1095 AI agents (via Executor) read and post in Slack as you. Every write asks for approval."
   },
   "oauth_config": {
-    "redirect_urls": ["http://127.0.0.1:4312/api/oauth/callback"],
+    "redirect_urls": ["http://127.0.0.1:4312/api/oauth/callback", "https://executor.sh/api/oauth/callback"],
     "scopes": {
       "user": [
         "search:read.public", "search:read.private", "search:read.mpim", "search:read.im", "search:read.files",

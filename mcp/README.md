@@ -42,6 +42,7 @@ Not here, by design: logins and tokens (inside Executor), connection IDs (genera
 | `[lab1095] Cloudflare` | `mcp.cloudflare.com/mcp` | `[lab1095] Cloudflare - full access` | `execute` code containing a DELETE |
 | `[lab1095] Google juan` | Gmail, Calendar, Drive MCP (`*mcp.googleapis.com/mcp/v1`) | `[lab1095] Google juan - full access` (adds `gmail.modify` since 2026-11-14: trash and edit, still no send) | none |
 | `[lab1095] Google ferramentas` | same | `[lab1095] Google ferramentas - full access` | none |
+| `[juanpujol] Cloudflare` | `mcp.cloudflare.com/mcp` | `[juanpujol] Cloudflare - full access` (Juan's personal account, zone `juanpujol.com`) | `execute` code containing a DELETE |
 | `[juanpujol] Google contact@juanpujol.com` | Gmail, Calendar, Drive MCP | `[juanpujol] Google contact@juanpujol.com - full access` | none |
 | `[lab1095] Slack juan` | `mcp.slack.com/mcp` | `[lab1095] Slack juan - full access` (30 user scopes, read and write) | none |
 
@@ -134,8 +135,26 @@ Known issues (beta.34): the dashboard can show a blank page after an OAuth redir
 freshly loaded dashboard worked). The Apps list shows "No accounts linked" for app-scope accounts; the app's Accounts
 tab is accurate.
 
-## Mini PC (next)
+## Mini PC (bento-oma, live)
 
-Self-host v2 in Docker with a restart policy, `tailscale serve` HTTPS on `*.ts.net`, `BETTER_AUTH_URL` set to that
-origin. Recreate apps with `bootstrap.sh` (pointed at the mini PC instance), redo the logins, recreate the connections, swap the client URLs. To verify: the
-services accept the `https://<host>.ts.net/api/oauth/callback` redirect in dynamic registration.
+Executor runs on bento-oma (Omarchy) as the user service `executor.service`
+(`~/.local/opt/executor-2.0.0-beta.79/executor serve --service`), data in `~/.executor/v2`, on `127.0.0.1:4312`.
+`EXECUTOR_BROWSER_ORIGIN=https://executor.juanpujol.com` (one origin only; a comma list fails to start). The unit has
+`UnsetEnvironment=EXECUTOR_API_KEY EXECUTOR_ENCRYPTION_KEY`: the client key in `~/.config/environment.d/50-executor.conf`
+would otherwise make the server refuse to start.
+
+Public address `https://executor.juanpujol.com`: Cloudflare account JPCF, remotely managed tunnel `executor-bento-oma`
+run by the user service `cloudflared-executor-juanpujol.service` (token in `~/.config/cloudflared/executor-juanpujol.env`),
+behind the Access app "Executor (bento-oma)" with two policies: Juan's email, and the service token
+"Executor agents (bento-oma)" (`~/.config/cloudflared/executor-juanpujol-access.env`). All created through the
+`[juanpujol] Cloudflare` app with `executor call` on bento-oma, so no secret passed through a chat. Linger is on.
+
+Clients use one `executor` entry per machine, no per-project connections: the API key is full access and Executor
+refuses it with `?connection=` (GrantForbidden). bento-oma: `http://127.0.0.1:4312/mcp` (Claude: header in
+`~/.claude.json`; Codex: `bearer_token_env_var = "EXECUTOR_API_KEY"`). Mac: `https://executor.juanpujol.com/mcp` with
+the API key plus `CF-Access-Client-Id` / `CF-Access-Client-Secret` (`~/.claude.json`, `~/.codex/config.toml`;
+opencode reads `~/.config/executor-secrets/`).
+
+History: Mac (2026-11-02), WSL on bento-win behind `executor.laiki.cloud` (2026-11-28), bento-oma (2026-12-04), moved to
+`executor.juanpujol.com` the same day. After a hard shutdown the embedded Postgres can leave empty
+`*.pglite/postmaster.pid` files and Executor fails with "Local startup failed at authentication": delete them.

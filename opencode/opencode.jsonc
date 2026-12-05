@@ -22,5 +22,17 @@
   ],
   "websearch": {
     "provider": "random"
+  },
+  "mcp": {
+    "executor": {
+      "type": "remote",
+      "url": "https://executor.juanpujol.com/mcp",
+      "headers": {
+        "Authorization": "{file:~/.config/executor-secrets/api-key}",
+        "CF-Access-Client-Id": "{file:~/.config/executor-secrets/cf-client-id}",
+        "CF-Access-Client-Secret": "{file:~/.config/executor-secrets/cf-client-secret}"
+      },
+      "enabled": true
+    }
   }
 }
