@@ -25,3 +25,7 @@
 -- Logitech MX Keys examples:
 -- o.bind("SUPER + H", nil, "voxtype record toggle")
 -- o.bind("SUPER + PERIOD", nil, { panel = "omarchy.emojis" })
+
+-- Screenshots open straight in the annotation editor.
+-- In the editor: Enter = copy + save, Ctrl+C = copy only, Ctrl+S = save only.
+o.rebind("PRINT", "Screenshot (edit first)", "omarchy-capture-screenshot --editor=overlay")
