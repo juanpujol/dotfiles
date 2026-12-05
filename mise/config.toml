@@ -6,7 +6,8 @@ node = "24"
 python = "latest"
 ruby = "3.4.2"
 # MCP gateway, see ~/dotfiles/mcp/. v1 and v2 tags share one repo, so pin exactly.
-"github:UsefulSoftwareCo/executor" = { version = "2.0.0-beta.34", version_prefix = "executor@", asset_pattern = "executor-*-darwin-arm64.tgz" }
+# macOS only: bento-oma runs its own Executor server build (~/.local/opt/executor-*).
+"github:UsefulSoftwareCo/executor" = { version = "2.0.0-beta.34", version_prefix = "executor@", asset_pattern = "executor-*-darwin-arm64.tgz", os = ["macos"] }
 
 [env]
 # Load secrets globally from synced 1Password files

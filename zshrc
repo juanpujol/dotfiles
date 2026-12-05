@@ -173,7 +173,7 @@ fi
 
 # mise (loaded last to override all tool paths)
 export MISE_GLOBAL_CONFIG_FILE="$HOME/dotfiles/mise/config.toml"
-[ -x "$HOME/.local/bin/mise" ] && [ -x "$HOME/.local/bin/mise" ] && eval "$($HOME/.local/bin/mise activate zsh)"
+command -v mise >/dev/null && eval "$(mise activate zsh)"
 
 # Starship
 eval "$(starship init zsh)"
@@ -292,7 +292,7 @@ unset MAILCHECK
 eval "$(zoxide init zsh --cmd cd)"
 
 # pnpm
-export PNPM_HOME="/Users/juan/Library/pnpm"
+[[ "$(uname -s)" == "Darwin" ]] && export PNPM_HOME="$HOME/Library/pnpm" || export PNPM_HOME="$HOME/.local/share/pnpm"
 case ":$PATH:" in
   *":$PNPM_HOME:"*) ;;
   *) export PATH="$PNPM_HOME:$PATH" ;;
@@ -301,3 +301,9 @@ esac
 
 # Keep user-local launchers ahead of paths added by toolchain initialization.
 export PATH="$HOME/.local/bin:$PATH"
+
+# 1Password CLI default account (Laiki-Env lives here). Linux only: the Mac keeps the desktop app's default.
+[[ "$(uname -s)" != "Darwin" ]] && export OP_ACCOUNT=my.1password.com
+
+# 1Password service account (bento-oma, read Laiki-Env): no popup
+[ -f ~/.config/environment.d/70-op-service.conf ] && { set -a; . ~/.config/environment.d/70-op-service.conf; set +a; }

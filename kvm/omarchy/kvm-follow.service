@@ -1,0 +1,14 @@
+[Unit]
+Description=Switch the Dell to bento-oma when the NuPhy keyboard connects
+After=bluetooth.service
+Wants=bluetooth.service
+
+[Service]
+# ddcutil refuses to start without a home folder for its cache and stats files
+Environment=HOME=/root
+ExecStart=/usr/local/bin/kvm-follow
+Restart=always
+RestartSec=3
+
+[Install]
+WantedBy=multi-user.target
