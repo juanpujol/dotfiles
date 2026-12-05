@@ -1,0 +1,19 @@
+{
+  "schemaVersion": 1,
+  "id": "jp.agent-pace",
+  "name": "Agent Pace",
+  "version": "1.0.0",
+  "author": "jp",
+  "license": "MIT",
+  "description": "CodexBar-style pace for AI agent limits: a meter per agent with a green (reserve) or red (deficit) tick where an even burn would be now.",
+  "kinds": ["bar-widget"],
+  "entryPoints": { "barWidget": "BarWidget.qml" },
+  "barWidget": {
+    "displayName": "Agent Pace",
+    "description": "Usage meters with a pace tick, from Omarchy's own agent usage records",
+    "category": "AI",
+    "allowMultiple": false,
+    "defaultSection": "right",
+    "defaults": { "providers": ["claude", "codex"] }
+  }
+}

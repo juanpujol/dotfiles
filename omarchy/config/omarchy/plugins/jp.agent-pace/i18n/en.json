@@ -1,0 +1,11 @@
+{
+  "left": "%1% left",
+  "resetsIn": "Resets in %1",
+  "reserve": "%1% in reserve",
+  "deficit": "%1% in deficit",
+  "onPace": "On pace",
+  "lasts": "Lasts until reset",
+  "runsOut": "Runs out in %1",
+  "updated": "Updated %1 ago",
+  "stale": "Not current: Omarchy couldn't refresh these limits. Open the Agents panel to see why."
+}
