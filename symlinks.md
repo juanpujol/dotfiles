@@ -93,9 +93,13 @@ The repository used to live at `~/.dotfiles`. The canonical path is now `~/dotfi
 
 The checkout is `~/Code/dotfiles`, with `~/dotfiles` as a symlink to it so the paths above work. Linked the same way as on the Mac: `~/.zshrc`, `~/.oh-my-zsh`, `~/.config/starship.toml`, `~/.config/lazygit`, `~/.config/nvim`, `~/.tmux.conf`, `~/.tmux`, `~/.vim`, and the Herdr app's `settings.json`, themes and `mods/{prefix,shortcuts}`. Omarchy's originals are in `~/.local/share/dotfiles-backups/omarchy-<stamp>/`.
 
+The Mac is the baseline. Both machines share this one repo and sync through GitHub: commit and push on the machine where you edit, `git pull` on the other. When a Mac setting doesn't work on Omarchy (mostly keybindings), keep a separate Linux version next to the Mac one instead of changing the Mac's.
+
 Differences from the Mac:
 
 - `~/.config/herdr-app/keys.json` links to `herdr-app/keys.linux.json`. Cmd is Super on Linux and Omarchy owns most Super shortcuts, so Mac `cmd-X` becomes `cmd-alt-X` (Super+Alt) where Omarchy leaves it free. Omarchy keeps its Super+Alt 1-5, [ ], - =, comma and slash, so tab numbers, agents, zoom, settings and help use the shared Alt/Ctrl keys or the app's Linux defaults instead. Edit both keys files together.
 - `~/.config/hypr/hyprland.lua` tags `herdr-app` as a terminal, so Omarchy's Super+C/V send Ctrl+Shift+C/V (copy/paste) to it instead of Ctrl+C.
 - `~/.gitconfig` is a local file that includes `~/dotfiles/gitconfig` and turns commit signing off (the signing key is Mac-only).
-- `mise/config.toml` marks the Executor entry `os = ["macos"]`; bento-oma runs its own Executor build.
+- `~/.config/mise/config.toml` links to `mise/config.toml`, which marks the Executor entry `os = ["macos"]` (bento-oma runs its own Executor build). bento-only tools and env (age, aws-cli, the Executor env file) live in the local `~/.config/mise/conf.d/bento.toml`.
+- `zshrc` sets `OP_ACCOUNT` and loads the 1Password service account only on Linux.
+- `oh-my-zsh/` is gitignored, so it was copied once and does not sync through GitHub.
