@@ -1,0 +1,10 @@
+#!/bin/bash
+# Copy every screenshot saved to the screenshots folder onto the clipboard, so the
+# Omasnap editor's Ctrl+S (save only) also copies. Run by screenshot-autocopy.service.
+set -u
+dir="${OMASNAP_SCREENSHOT_DIR:-$HOME/Pictures/Screenshots}"
+mkdir -p "$dir"
+inotifywait -m -q -e close_write -e moved_to --format '%w%f' "$dir" | while IFS= read -r file; do
+  [[ $file == *.png ]] || continue
+  wl-copy --type image/png <"$file"
+done

@@ -20,11 +20,14 @@ CONFIG_FILES=(
   systemd/user/cloudflared-executor-juanpujol.service
   systemd/user/sunshine.service
   systemd/user/wayvnc.service
+  systemd/user/screenshot-autocopy.service
+  omarchy/bin/screenshot-autocopy
 )
 
 # Of the files above, these must stay executable.
 EXEC_FILES=(
   omarchy/hooks/theme-set.d/10-owe-sync
+  omarchy/bin/screenshot-autocopy
 )
 
 ETC_FILES=(
