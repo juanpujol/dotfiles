@@ -1,0 +1,12 @@
+[Unit]
+Description=Cloudflare Tunnel executor-bento-oma (JPCF) -> executor.juanpujol.com -> Executor 127.0.0.1:4312
+After=network-online.target executor.service
+
+[Service]
+EnvironmentFile=%h/.config/cloudflared/executor-juanpujol.env
+ExecStart=/usr/bin/cloudflared tunnel --no-autoupdate run
+Restart=always
+RestartSec=5
+
+[Install]
+WantedBy=default.target

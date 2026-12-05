@@ -1,14 +1,14 @@
 # bento
 
-Mini PC on the desk next to the Mac. Windows 11 Pro now, Omarchy (Arch + Hyprland) planned on a second drive.
+Mini PC on the desk next to the Mac. Omarchy (Arch + Hyprland) is the main OS since 2026-12-04, on the second drive; Windows 11 Pro stays on the first.
+Omarchy desktop config: [`../omarchy/`](../omarchy/README.md).
 
 ## Hardware
 
 - Beelink SER8: Ryzen 7 8745HS (8 cores / 16 threads), Radeon 780M integrated graphics, no NPU
 - RAM: 32 GB as 2×16 GB DDR5 SO-DIMM, both slots full. Upgrade plan: 64 GB matched kit (2×32 DDR5-5600, low
   profile, e.g. Crucial `CT2K32G56C46S5`). 128 GB should work on paper but nobody has confirmed it on a SER8.
-- Storage: two M.2 2280 PCIe 4.0 x4 slots. Slot 1 = 1 TB with Windows. Slot 2 empty, planned for a Samsung 990 EVO
-  Plus 2 TB with Omarchy.
+- Storage: two M.2 2280 PCIe 4.0 x4 slots. Slot 1 = 1 TB with Windows. Slot 2 = 2 TB with Omarchy.
 - Local models: only small ones (3B to 14B, or MoE around 30B) via Ollama or LM Studio with Vulkan, on the Windows
   side. The 780M doesn't work well from WSL.
 
@@ -18,7 +18,7 @@ Mini PC on the desk next to the Mac. Windows 11 Pro now, Omarchy (Arch + Hyprlan
 |---|---|
 | Windows | `bento-win` |
 | Ubuntu in WSL | `bento` |
-| Omarchy (future) | `bento-arch` |
+| Omarchy | `bento-oma` |
 
 ## Access from the Mac
 

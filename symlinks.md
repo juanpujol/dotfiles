@@ -103,3 +103,6 @@ Differences from the Mac:
 - `~/.config/mise/config.toml` links to `mise/config.toml`, which marks the Executor entry `os = ["macos"]` (bento-oma runs its own Executor build). bento-only tools and env (age, aws-cli, the Executor env file) live in the local `~/.config/mise/conf.d/bento.toml`.
 - `zshrc` sets `OP_ACCOUNT` and loads the 1Password service account only on Linux.
 - `oh-my-zsh/` is gitignored, so it was copied once and does not sync through GitHub.
+- The Omarchy desktop config (`~/.config/hypr`, `~/.config/omarchy/shell.json`, `/etc/keyd`, user services, package
+  list) is copied, not linked: `omarchy/save.sh` before committing, `omarchy/restore.sh` to put it back. See
+  `omarchy/README.md`.

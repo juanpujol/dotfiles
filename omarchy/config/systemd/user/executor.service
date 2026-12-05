@@ -1,0 +1,16 @@
+[Unit]
+Description=Executor (self-hosted, migrated from Mac 2026-11-28)
+After=network-online.target
+
+[Service]
+# EXECUTOR_API_KEY in environment.d is for clients; the server reads its keys from ~/.executor/v2/cli/keys.json
+UnsetEnvironment=EXECUTOR_API_KEY EXECUTOR_ENCRYPTION_KEY
+WorkingDirectory=%h
+Environment=PATH=%h/.local/bin:/usr/local/bin:/usr/bin:/bin
+Environment=EXECUTOR_BROWSER_ORIGIN=https://executor.juanpujol.com
+ExecStart=/home/jp/.local/opt/executor-2.0.0-beta.79/executor serve --service
+Restart=on-failure
+RestartSec=5
+
+[Install]
+WantedBy=default.target
