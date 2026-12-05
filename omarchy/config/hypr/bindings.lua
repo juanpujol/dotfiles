@@ -30,3 +30,7 @@
 -- In the editor: Enter = copy + save, Ctrl+C = copy only, Ctrl+S = save only.
 o.rebind("PRINT", "Screenshot (edit first)", "omarchy-capture-screenshot --editor=overlay")
 o.rebind("SUPER + CTRL + ALT + C", "Screenshot (edit first)", "omarchy-capture-screenshot --editor=overlay")
+
+-- Hex dictation: hold Right Super (right Cmd on the Mac keyboard) to talk, release to paste.
+-- Hyprland catches the key because Hex can't see global shortcuts on Wayland.
+o.bind_hold("SUPER + Super_R", "Start Hex dictation (hold)", "hex dictation start", "Stop Hex dictation", "hex dictation stop", { ignore_mods = true })
