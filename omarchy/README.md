@@ -7,7 +7,7 @@ which silently turns a symlink back into a plain file, and a dangling `hyprland.
 no config. Copies can't break the desktop.
 
 - `config/` mirrors `~/.config`, `etc/` mirrors `/etc`. The tracked files are listed in `files.sh`.
-- `superwhisper-vocabulary.csv`: dictation vocabulary (`superwhisper vocab export`/`import`).
+- `dictation-vocabulary.csv`: Hex dictation vocabulary (word, sounds-like). Re-add with `hex vocabulary add WORD --sounds-like "A,B"`.
 - `packages.txt`: explicitly installed packages (`pacman -Qqe`); `packages-aur.txt`: the AUR ones.
 - Not tracked: Omarchy's own defaults in `/usr/share/omarchy`, secrets (`~/.config/cloudflared/*.env`), and the KVM
   service (it lives in [`../kvm/omarchy/`](../kvm/README.md)).

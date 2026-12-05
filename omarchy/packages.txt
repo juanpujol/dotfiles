@@ -161,7 +161,6 @@ starship
 strace
 sudo
 sunshine
-superwhisper-bin
 sushi
 system-config-printer
 tailscale
