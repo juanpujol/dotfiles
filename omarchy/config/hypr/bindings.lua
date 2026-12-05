@@ -26,7 +26,7 @@
 -- o.bind("SUPER + H", nil, "voxtype record toggle")
 -- o.bind("SUPER + PERIOD", nil, { panel = "omarchy.emojis" })
 
--- Screenshots capture the full screen and open the editor (crop with V + edge handles).
+-- Screenshots: drag the area, then the editor opens (Enter or Ctrl+S = copy + save).
 -- In the editor: Enter = copy + save, Ctrl+C = copy only, Ctrl+S = save only.
-o.rebind("PRINT", "Screenshot (edit first)", "omarchy-capture-screenshot fullscreen --editor=overlay")
-o.rebind("SUPER + CTRL + ALT + C", "Screenshot (edit first)", "omarchy-capture-screenshot fullscreen --editor=overlay")
+o.rebind("PRINT", "Screenshot (edit first)", "omarchy-capture-screenshot --editor=overlay")
+o.rebind("SUPER + CTRL + ALT + C", "Screenshot (edit first)", "omarchy-capture-screenshot --editor=overlay")
