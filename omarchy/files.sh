@@ -14,6 +14,7 @@ CONFIG_FILES=(
   hypr/hyprsunset.conf
   omarchy/shell.json
   omarchy/shell.toml
+  omarchy/extensions/omarchy-menu.jsonc
   omarchy/hooks/theme-set.d/10-owe-sync
   systemd/user/executor.service
   systemd/user/cloudflared-executor-juanpujol.service
