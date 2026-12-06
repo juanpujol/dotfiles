@@ -35,8 +35,13 @@ o.rebind("SUPER + CTRL + ALT + C", "Screenshot (edit first)", "omarchy-capture-s
 -- Hyprland catches the key because Hex can't see global shortcuts on Wayland.
 o.bind_hold("SUPER + Super_R", "Start Hex dictation (hold)", "hex dictation start", "Stop Hex dictation", "hex dictation stop", { ignore_mods = true })
 -- Hex's own shortcuts are desktop-assigned (global shortcuts portal): give them their keys.
-o.bind("ALT + SPACE", "Hex dictation (hold)", hl.dsp.global("anomaly.hex:dictation"))
+-- Pass Space through so Electron sees the full chord and leaves the composer focused.
+o.bind("ALT + SPACE", "Hex dictation (hold)", hl.dsp.global("anomaly.hex:dictation"), { non_consuming = true })
 o.bind("CTRL + ALT + V", "Hex paste last dictation", hl.dsp.global("anomaly.hex:paste-last"))
 
 -- Scrolling layout: make the focused column exactly half the screen wide.
 o.bind("SUPER + ALT + H", "Half-width window", hl.dsp.layout("colresize 0.5"))
+
+-- Full width that stays in the scrolling layout, so Super+Left/Right still reach the
+-- neighbouring windows (Omarchy's "maximized" covers them). Press again to go back.
+o.rebind("SUPER + ALT + F", "Full width (toggle)", hl.dsp.layout("colresize +conf"))

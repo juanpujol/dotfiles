@@ -53,3 +53,6 @@
 --     column_width = 0.97,
 --   },
 -- })
+
+-- Column widths Super+Alt+F toggles between (scrolling layout): normal, then the whole screen.
+hl.config({ scrolling = { explicit_column_widths = "0.49, 1.0" } })
