@@ -12,6 +12,7 @@ CONFIG_FILES=(
   hypr/looknfeel.lua
   hypr/autostart.lua
   hypr/hyprsunset.conf
+  hypr/mac-accents.lua
   omarchy/shell.json
   omarchy/shell.toml
   omarchy/extensions/omarchy-menu.jsonc
