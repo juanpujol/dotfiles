@@ -12,10 +12,11 @@ end
 
 -- The C (or E, N, ...) never reaches the app, so on its own it would see Alt pressed and
 -- released alone, which Electron/Chromium apps (Cloudroom, Slack, ...) take as "open the menu",
--- and the menu then swallows the character. An invisible Alt+F24 tells the app Alt was part of
+-- and the menu then swallows the character. An invisible Alt+Pause tells the app Alt was part of
 -- a combination.
+-- Pause is in every keymap and does nothing in apps. A failed send only warns; typing still runs.
 local function cancel_alt_menu()
-  hl.dispatch(hl.dsp.send_shortcut({ mods = "ALT", key = "F24" }))
+  hl.dispatch(hl.dsp.send_shortcut({ mods = "ALT", key = "Pause" }))
 end
 
 local function alt_then(dispatcher)
