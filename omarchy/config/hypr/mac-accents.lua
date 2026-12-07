@@ -7,7 +7,22 @@
 -- Binds match their modifiers exactly, so Super+Alt+… and Ctrl+Alt+… shortcuts are untouched.
 
 local function type_text(text)
-  return hl.dsp.exec_cmd("wtype -- '" .. text .. "'")
+  return hl.dsp.exec_cmd(os.getenv("HOME") .. "/.config/omarchy/bin/mac-accent-type '" .. text .. "'")
+end
+
+-- The C (or E, N, ...) never reaches the app, so on its own it would see Alt pressed and
+-- released alone, which Electron/Chromium apps (Cloudroom, Slack, ...) take as "open the menu",
+-- and the menu then swallows the character. An invisible Alt+F24 tells the app Alt was part of
+-- a combination.
+local function cancel_alt_menu()
+  hl.dispatch(hl.dsp.send_shortcut({ mods = "ALT", key = "F24" }))
+end
+
+local function alt_then(dispatcher)
+  return function()
+    cancel_alt_menu()
+    hl.dispatch(dispatcher)
+  end
 end
 
 -- After the vowel, go back to normal keys.
@@ -18,8 +33,8 @@ local function typed_then_reset(text)
   end
 end
 
-o.bind("ALT + C", "Type ç", type_text("ç"))
-o.bind("ALT + SHIFT + C", "Type Ç", type_text("Ç"))
+o.bind("ALT + C", "Type ç", alt_then(type_text("ç")))
+o.bind("ALT + SHIFT + C", "Type Ç", alt_then(type_text("Ç")))
 
 local capital = {
   ["á"] = "Á",
@@ -66,5 +81,5 @@ for _, accent in ipairs(accents) do
     hl.bind("ESCAPE", hl.dsp.submap("reset"))
     hl.bind("catchall", hl.dsp.submap("reset"))
   end)
-  o.bind("ALT + " .. accent.key, "Accent: " .. accent.mark, hl.dsp.submap(accent.name))
+  o.bind("ALT + " .. accent.key, "Accent: " .. accent.mark, alt_then(hl.dsp.submap(accent.name)))
 end

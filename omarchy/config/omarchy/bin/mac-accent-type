@@ -1,0 +1,4 @@
+#!/bin/bash
+# Types one accented character for the Mac-style Option binds (hypr/mac-accents.lua).
+echo "$(date +%T) $1" >> /tmp/mac-accents.log
+exec wtype -- "$1"
