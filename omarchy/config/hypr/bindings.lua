@@ -45,6 +45,3 @@ o.bind("SUPER + ALT + H", "Half-width window", hl.dsp.layout("colresize 0.5"))
 -- Full width that stays in the scrolling layout, so Super+Left/Right still reach the
 -- neighbouring windows (Omarchy's "maximized" covers them). Press again to go back.
 o.rebind("SUPER + ALT + F", "Full width (toggle)", hl.dsp.layout("colresize +conf"))
-
--- Mac-style Option accents (ç, é, ã, ...): see mac-accents.lua
-require("hypr.mac-accents")
