@@ -14,9 +14,10 @@ end
 -- released alone, which Electron/Chromium apps (Cloudroom, Slack, ...) take as "open the menu",
 -- and the menu then swallows the character. An invisible Alt+Pause tells the app Alt was part of
 -- a combination.
--- Pause is in every keymap and does nothing in apps. A failed send only warns; typing still runs.
+-- Pause by raw keycode (127): a key name is looked up in the keymap of the keyboard in use
+-- and failed there ("key not found"); a keycode needs no lookup. Apps ignore Alt+Pause.
 local function cancel_alt_menu()
-  hl.dispatch(hl.dsp.send_shortcut({ mods = "ALT", key = "Pause" }))
+  hl.dispatch(hl.dsp.send_shortcut({ mods = "ALT", key = "code:127" }))
 end
 
 local function alt_then(dispatcher)
