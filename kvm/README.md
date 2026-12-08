@@ -28,6 +28,8 @@ Log: `~/Library/Logs/kvm-follow.log`. Restart after editing: `launchctl kickstar
 `omarchy/kvm-follow.sh`, installed as `/usr/local/bin/kvm-follow` and run by the root system service
 `omarchy/kvm-follow.service`. It listens to BlueZ over D-Bus (`gdbus monitor`) for the keyboard's `Connected`
 property, so it doesn't poll, and runs `ddcutil` on connect. As a system service it works before anyone logs in.
+It also starts Hex (the dictation user service) when the keyboard connects and stops it when it leaves: the mic is
+on the Dell's USB hub, which follows the monitor, and without it Hex floods the system log retrying the mic.
 
 Channel 2 is paired with Omarchy (2026-12-04; pairing mode gave it the address `CC:C8:EA:1B:A0:AF`, which is
 hardcoded in the script). Copying the Windows LE key over didn't work, so Windows needs channel 2 paired again
