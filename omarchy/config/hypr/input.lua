@@ -66,5 +66,21 @@ hl.device({
   drag_3fg = 1,           -- left-click-and-drag with three fingers
 })
 
--- Four-finger horizontal swipe switches workspaces (three fingers are for dragging).
-hl.gesture({ fingers = 4, direction = "horizontal", action = "workspace" })
+-- Four-finger horizontal swipe walks through windows, then desktops, as one strip (three fingers are for
+-- dragging). Fingers left = the window to the left; past the first window it goes to the previous desktop.
+-- Fingers right = the window to the right, then the next desktop.
+local function swipe_step(dir)
+  local active = hl.get_active_window()
+  if active and not active.floating and active.workspace then
+    for _, w in ipairs(hl.get_windows()) do
+      if w ~= active and w.mapped and not w.floating and w.workspace and w.workspace.id == active.workspace.id
+        and ((dir == "l" and w.at.x < active.at.x) or (dir == "r" and w.at.x > active.at.x)) then
+        hl.dispatch(hl.dsp.focus({ direction = dir }))
+        return
+      end
+    end
+  end
+  hl.dispatch(hl.dsp.focus({ workspace = dir == "l" and "r-1" or "r+1" }))
+end
+hl.gesture({ fingers = 4, direction = "left", action = function() swipe_step("l") end })
+hl.gesture({ fingers = 4, direction = "right", action = function() swipe_step("r") end })
