@@ -22,6 +22,8 @@ CONFIG_FILES=(
   systemd/user/wayvnc.service
   systemd/user/screenshot-autocopy.service
   omarchy/bin/screenshot-autocopy
+  omarchy/bin/sunshine-keep-awake
+  sunshine/sunshine.conf
   omarchy/plugins/jp.agent-pace/manifest.json
   omarchy/plugins/jp.agent-pace/BarWidget.qml
   omarchy/plugins/jp.agent-pace/PaceMeter.qml
@@ -36,6 +38,7 @@ CONFIG_FILES=(
 
 # Of the files above, these must stay executable.
 EXEC_FILES=(
+  omarchy/bin/sunshine-keep-awake
   omarchy/hooks/theme-set.d/10-owe-sync
   omarchy/bin/screenshot-autocopy
 )

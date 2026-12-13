@@ -1,0 +1,19 @@
+#!/bin/bash
+# Keeps the display on while a Moonlight client is connected (Sunshine's global_prep_cmd runs start/stop).
+# The lock screen turns the display off 5 s after it last woke, and Hyprland draws no frames while it's off,
+# so the stream would be black. Checks every second and turns the display back on if needed.
+pidfile="${XDG_RUNTIME_DIR:-/tmp}/sunshine-keep-awake.pid"
+
+stop() {
+  [[ -f $pidfile ]] && kill "$(cat "$pidfile")" 2>/dev/null
+  rm -f "$pidfile"
+}
+
+case $1 in
+  start)
+    stop
+    setsid -f bash -c 'echo $$ > "$0"; while :; do omarchy-brightness-display on; sleep 1; done' "$pidfile" >/dev/null 2>&1
+    ;;
+  stop) stop ;;
+  *) echo "usage: sunshine-keep-awake start|stop" >&2; exit 1 ;;
+esac
