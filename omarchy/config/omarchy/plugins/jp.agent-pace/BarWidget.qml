@@ -59,6 +59,13 @@ BarWidget {
     return out
   }
 
+  // The bar shows only these agents; the popup shows every agent with limits.
+  readonly property var barProviders: {
+    var list = root.setting("barProviders", ["claude", "codex"])
+    return Array.isArray(list) ? list.map(String) : []
+  }
+  readonly property var barRows: root.rows.filter(function(row) { return root.barProviders.indexOf(row.id) >= 0 })
+
   function store(id, record) {
     var next = Object.assign({}, root.records)
     next[id] = record
@@ -95,7 +102,7 @@ BarWidget {
   }
 
   function tooltip() {
-    return root.rows.map(function(row) {
+    return root.barRows.map(function(row) {
       if (!row.primary) return row.name
       var p = row.primary.pace
       var line = strings.t("barLine").arg(row.name).arg(Pace.shortLabel(row.primary.label)).arg(root.percent(1 - p.used))
@@ -104,7 +111,7 @@ BarWidget {
     }).map(root.escapeMarkup).join("\n")
   }
 
-  visible: rows.length > 0
+  visible: barRows.length > 0
   implicitWidth: visible ? (root.vertical ? root.barSize : cells.implicitWidth + 2 * Style.spaceReal(8.5)) : 0
   implicitHeight: root.vertical ? cells.implicitHeight + 2 * Style.spaceReal(6) : barSize
 
@@ -149,12 +156,12 @@ BarWidget {
   Grid {
     id: cells
     anchors.centerIn: parent
-    columns: root.vertical ? 1 : Math.max(1, root.rows.length)
+    columns: root.vertical ? 1 : Math.max(1, root.barRows.length)
     columnSpacing: Style.space(12)
     rowSpacing: Style.space(10)
 
     Repeater {
-      model: root.rows
+      model: root.barRows
 
       Grid {
         required property var modelData
