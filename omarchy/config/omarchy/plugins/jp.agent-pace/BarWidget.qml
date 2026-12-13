@@ -15,11 +15,13 @@ BarWidget {
   moduleName: "jp.agent-pace"
 
   readonly property var providers: {
-    var list = root.setting("providers", ["claude", "codex"])
+    // Every agent Omarchy's Agents panel knows, in its order; one without limits is simply not shown.
+    var list = root.setting("providers", ["claude", "codex", "opencode", "copilot", "cursor", "grok", "grokbot",
+      "kimi", "kimchi", "muse", "agy", "hermes", "devin", "vibe", "qwen", "zai", "minimax", "openrouter",
+      "deepseek", "fireworks", "synthetic", "ollama", "local"])
     return Array.isArray(list) ? list.filter(function(id) { return /^[a-z0-9_-]{1,32}$/.test(String(id)) }) : []
   }
   readonly property string usageDir: Quickshell.env("HOME") + "/.local/state/omarchy/agents/usage/"
-  readonly property string omarchyAssets: (Quickshell.env("OMARCHY_PATH") || "/usr/share/omarchy") + "/shell/plugins/agents/assets/"
 
   property var records: ({})
   property real now: Date.now()
@@ -63,14 +65,6 @@ BarWidget {
     root.records = next
   }
 
-  // Omarchy's convention: <id>.svg, and <id>-light.svg (a dark mark) on a
-  // light surface.
-  function logo(id, surface) {
-    var light = Util.luminance(surface) >= 0.5
-    if (id === "claude") return Qt.resolvedUrl("assets/claude.svg")
-    if (id === "codex") return Qt.resolvedUrl(light ? "assets/codex-light.svg" : "assets/codex.svg")
-    return "file://" + root.omarchyAssets + id + ".svg"
-  }
 
   function percent(value) {
     return Commons.I18n.formatNumber(Math.round(value * 100))
@@ -170,15 +164,10 @@ BarWidget {
         horizontalItemAlignment: Grid.AlignHCenter
         verticalItemAlignment: Grid.AlignVCenter
 
-        Image {
-          source: root.logo(modelData.id, Commons.Color.bar.background)
-          sourceSize.width: Style.font.body * 2
-          sourceSize.height: Style.font.body * 2
-          width: Style.font.body
-          height: Style.font.body
-          fillMode: Image.PreserveAspectFit
-          smooth: true
-          mipmap: true
+        AgentMark {
+          agentId: modelData.id
+          surface: Commons.Color.bar.background
+          size: Style.font.body
         }
 
         PaceMeter {
@@ -246,18 +235,13 @@ BarWidget {
             width: parent.width
             implicitHeight: Math.max(mark.height, nameText.implicitHeight)
 
-            Image {
+            AgentMark {
               id: mark
               anchors.left: parent.left
               anchors.verticalCenter: parent.verticalCenter
-              source: root.logo(provider.modelData.id, Commons.Color.popups.background)
-              sourceSize.width: Style.font.heading * 2
-              sourceSize.height: Style.font.heading * 2
-              width: Style.font.heading
-              height: Style.font.heading
-              fillMode: Image.PreserveAspectFit
-              smooth: true
-              mipmap: true
+              agentId: provider.modelData.id
+              surface: Commons.Color.popups.background
+              size: Style.font.heading
               opacity: provider.modelData.stale ? 0.45 : 1
             }
             Text {

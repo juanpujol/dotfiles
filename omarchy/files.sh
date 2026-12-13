@@ -26,13 +26,11 @@ CONFIG_FILES=(
   sunshine/sunshine.conf
   omarchy/plugins/jp.agent-pace/manifest.json
   omarchy/plugins/jp.agent-pace/BarWidget.qml
+  omarchy/plugins/jp.agent-pace/AgentMark.qml
   omarchy/plugins/jp.agent-pace/PaceMeter.qml
   omarchy/plugins/jp.agent-pace/UsageRecord.qml
   omarchy/plugins/jp.agent-pace/Pace.js
   omarchy/plugins/jp.agent-pace/i18n/en.json
-  omarchy/plugins/jp.agent-pace/assets/claude.svg
-  omarchy/plugins/jp.agent-pace/assets/codex.svg
-  omarchy/plugins/jp.agent-pace/assets/codex-light.svg
   omarchy/plugins/jp.agent-pace/tests/pace.test.mjs
 )
 

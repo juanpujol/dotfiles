@@ -16,9 +16,10 @@ function clamp(value, low, high) {
 function windowStart(label, resetMs) {
   var text = String(label || "")
   var m
+  // "(300m)", "(5-hour)" or "(5h)", "(7-day)" or "(7d)".
   if ((m = /\((\d+)\s*m\)/i.exec(text))) return resetMs - Number(m[1]) * 60 * 1000
-  if ((m = /\((\d+)-hour\)/i.exec(text))) return resetMs - Number(m[1]) * HOUR
-  if ((m = /\((\d+)-day\)/i.exec(text))) return resetMs - Number(m[1]) * DAY
+  if ((m = /\((\d+)(?:-hour|\s*h)\)/i.exec(text))) return resetMs - Number(m[1]) * HOUR
+  if ((m = /\((\d+)(?:-day|\s*d)\)/i.exec(text))) return resetMs - Number(m[1]) * DAY
   if (/session/i.test(text)) return resetMs - 5 * HOUR
   if (/weekly/i.test(text)) return resetMs - 7 * DAY
   if (/daily/i.test(text)) return resetMs - DAY
@@ -76,8 +77,10 @@ function duration(ms) {
 }
 
 // "Weekly (7-day)" -> "Weekly", "Session (5-hour)" -> "Session".
+// OpenCode's "Rolling (5h)" is the session window, named as the Agents panel names it.
 function shortLabel(label) {
-  return String(label || "").replace(/\s*\([^)]*\)\s*$/, "").trim()
+  var text = String(label || "").replace(/\s*\([^)]*\)\s*$/, "").trim()
+  return /^rolling$/i.test(text) ? "Session" : text
 }
 
 // The limit the bar shows for a record: the general weekly window if there

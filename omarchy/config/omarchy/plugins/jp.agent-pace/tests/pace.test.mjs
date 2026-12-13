@@ -28,6 +28,8 @@ test("session window from its label", () => {
   assert.equal(P.windowStart("Session (5-hour)", reset), reset - 5 * HOUR)
   assert.equal(P.windowStart("Session (300m)", reset), reset - 5 * HOUR)
   assert.equal(P.windowStart("Fable Weekly", reset), reset - 7 * DAY)
+  assert.equal(P.windowStart("Rolling (5h)", reset), reset - 5 * HOUR) // OpenCode
+  assert.equal(P.windowStart("Weekly (7d)", reset), reset - 7 * DAY)
   assert.equal(P.windowStart("Something else", reset), null)
 })
 
@@ -39,6 +41,11 @@ test("too early in the window, or no reset time: no pace", () => {
 test("primary limit prefers the general weekly window", () => {
   const limits = [{ label: "Session (5-hour)" }, { label: "Fable Weekly", title: "Fable Weekly" }, { label: "Weekly (7-day)" }]
   assert.equal(P.primaryLimit(limits).label, "Weekly (7-day)")
+})
+
+test("OpenCode's rolling window reads as Session", () => {
+  assert.equal(P.shortLabel("Rolling (5h)"), "Session")
+  assert.equal(P.shortLabel("Weekly (7-day)"), "Weekly")
 })
 
 test("durations", () => {
