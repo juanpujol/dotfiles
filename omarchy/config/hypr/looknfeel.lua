@@ -56,3 +56,6 @@
 
 -- Column widths Super+Alt+F toggles between (scrolling layout): normal, then the whole screen.
 hl.config({ scrolling = { explicit_column_widths = "0.49, 1.0" } })
+
+-- Slide between desktops (Omarchy turns the workspace animation off). Short, so swipes stay snappy.
+hl.animation({ leaf = "workspaces", enabled = true, speed = 3, bezier = "easeOutQuint", style = "slide" })

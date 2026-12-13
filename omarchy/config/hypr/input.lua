@@ -60,7 +60,7 @@
 -- Apple Magic Trackpad (Bluetooth): faster pointer speed. Range -1.0 to 1.0, default 0.
 hl.device({
   name = "apple-inc.-magic-trackpad",
-  sensitivity = 0.8,  -- flat profile: pointer speed x1.8 (was 0.5 = x1.5; +20%)
+  sensitivity = 1.0,  -- flat profile maximum: pointer speed x2.0
   accel_profile = "flat", -- same cursor distance however fast you swipe
   scroll_factor = 0.45,   -- Omarchy default is 0.4
   drag_3fg = 1,           -- left-click-and-drag with three fingers
